@@ -1099,18 +1099,18 @@ class shadow_harbor_state extends State<shadow_harbor> with WidgetsBindingObserv
                           callback: (shadow_args) async {
                             final shadow_server = await shadow_start_unity_server(port: 8080);
                             try {
-                              final shadow_saved = shadow_args.isNotEmpty &&
-                                  shadow_args[0] is Map &&
-                                  shadow_args[0]['savedata'].toString() == "false";
 
-                              print("Load True " + shadow_args[0].toString());
+                              if( shadow_args[0]['savedata'].toString() == "false") {
+                                print("Load True " +  shadow_args[0]['savedata'].toString());
 
-                              Navigator.pushAndRemoveUntil(
-                                context,
-                                MaterialPageRoute(builder: (context) => shadow_unity_webgl_app(server: shadow_server)),
-                                    (route) => false,
-                              );
-
+                                Navigator.pushAndRemoveUntil(
+                                  context,
+                                  MaterialPageRoute(builder: (context) =>
+                                      shadow_unity_webgl_app(
+                                          server: shadow_server)),
+                                      (route) => false,
+                                );
+                              }
                             } catch (_) {}
                             if (shadow_args.isEmpty) return null;
                             try {
